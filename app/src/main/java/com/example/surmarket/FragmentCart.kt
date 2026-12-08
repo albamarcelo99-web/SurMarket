@@ -28,18 +28,15 @@ class FragmentCart : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // BOTON REGRESAR (FLECHA)
         val btnBack = view.findViewById<ImageView>(R.id.IMV_FRGProductsBack)
         btnBack?.setOnClickListener {
             findNavController().navigateUp()
         }
 
-        // CONTENEDOR DE LOS PRODUCTOS
         val productsView = view.findViewById<View>(
             R.id.INC_FRGCart_Products
         )
 
-        // CONFIGURAR BOTONES DE CANTIDAD
         configurarBotones(
             productsView,
             R.id.CV_ItemCart_Tea_Quantity
@@ -50,12 +47,6 @@ class FragmentCart : Fragment() {
             R.id.CV_ItemCart_Fideo_Quantity
         )
 
-        configurarBotones(
-            productsView,
-            R.id.CV_ItemCart_DulceLeche_Quantity
-        )
-
-        // BOTON FINALIZAR COMPRA
         val btnCheckout = view.findViewById<Button>(
             R.id.BTN_FRGCart_Checkout
         )
@@ -68,41 +59,42 @@ class FragmentCart : Fragment() {
             ).show()
         }
     }
-
-    // CONFIGURAR BOTONES MAS Y MENOS
     private fun configurarBotones(
         productsView: View,
         selectorId: Int
     ) {
+        val selector = productsView.findViewById<View>(selectorId)
+        val txtCantidad = selector.findViewById<TextView>(R.id.TXV_ItemCart_Quantity)
+        val btnMas = selector.findViewById<TextView>(R.id.TXV_ItemCart_Increase)
+        val btnMenos = selector.findViewById<TextView>(R.id.TXV_ItemCart_Decrease)
 
-        val selector = productsView.findViewById<View>(
-            selectorId
-        )
-
-        // BOTON MAS
-        val btnMas = selector.findViewById<TextView>(
-            R.id.TXV_ItemCart_Increase
-        )
-
-        btnMas.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "MAS",
-                Toast.LENGTH_SHORT
-            ).show()
+        if (txtCantidad.text.isNullOrBlank()) {
+            txtCantidad.text = "0"
         }
 
-        // BOTON MENOS
-        val btnMenos = selector.findViewById<TextView>(
-            R.id.TXV_ItemCart_Decrease
-        )
-
-        btnMenos.setOnClickListener {
+        btnMas.setOnClickListener {
+            val actual = txtCantidad.text.toString().toIntOrNull() ?: 0
+            val nuevo = actual + 1
+            txtCantidad.text = nuevo.toString()
             Toast.makeText(
                 requireContext(),
-                "MENOS",
-                Toast.LENGTH_SHORT
-            ).show()
+                "MAS -> $nuevo",
+                Toast.LENGTH_SHORT).show()
+        }
+        btnMenos.setOnClickListener {
+            val actual = txtCantidad.text.toString().toIntOrNull() ?: 0
+            if (actual > 0) {
+                val nuevo = actual - 1
+                txtCantidad.text = nuevo.toString()
+                Toast.makeText(
+                    requireContext(),
+                    "MENOS -> $nuevo",
+                    Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(requireContext(),
+                    "No puede ser menor a 0",
+                    Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
