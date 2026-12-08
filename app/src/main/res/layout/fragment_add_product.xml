@@ -2,22 +2,55 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".FragmentAddProduct"
-    >
-    <ScrollView
+    android:orientation="vertical"
+    tools:context=".FragmentAddProduct">
+
+    <!-- ENCABEZADO -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/TitleHeight"
+        android:orientation="horizontal"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:layout_marginTop="16dp">
+
+        <ImageView
+            android:id="@+id/IMV_FRGAddProduct_Back"
+            android:layout_width="@dimen/ImagenViewIconSize"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:contentDescription="@string/back"
+            android:focusable="true"
+            android:padding="@dimen/ImagenViewIcon_Padding"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:id="@+id/TXV_FRGAddProduct_Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/addProduct"
+            android:textSize="@dimen/frg_login_textsize"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginEnd="@dimen/ImagenViewIconSize" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="@dimen/fragment_padding"
-            android:layout_marginTop="@dimen/FRGMargintop"
-            >
+            android:paddingBottom="32dp">
+
             <androidx.cardview.widget.CardView
                 android:id="@+id/CRV_FRGAddProduct_Image"
                 android:layout_width="match_parent"
@@ -26,17 +59,17 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:cardCornerRadius="@dimen/cardview_default_corner_radius_2"
-                app:cardElevation="@dimen/cardview_default_elevation"
-                >
+                app:cardElevation="@dimen/cardview_default_elevation">
+
                 <ImageView
                     android:id="@+id/IMV_FRGAddProduct_Image"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@string/product_image"
                     android:scaleType="centerInside"
-                    android:src="@drawable/ic_surmarket"
-                    />
+                    android:src="@drawable/ic_surmarket" />
             </androidx.cardview.widget.CardView>
+
             <Button
                 android:id="@+id/BTN_FRGAddProduct_AddImage"
                 android:layout_width="match_parent"
@@ -44,83 +77,89 @@
                 android:text="@string/FRGAddProductsList_BTNAddImage"
                 android:textSize="@dimen/frgbutton_textsize"
                 android:textStyle="bold"
-                android:layout_marginBottom="@dimen/ITMarginBotton"
-                />
+                android:layout_marginBottom="@dimen/ITMarginBotton" />
+
             <TextView
                 android:id="@+id/TXV_FRGAddProduct_ProductName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/FRGAddProduct_TXVProductName"
                 android:textSize="@dimen/frg_label_textsize"
-                android:layout_marginBottom="30dp"
-                android:textStyle="bold"
-                />
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                android:textStyle="bold" />
+
             <EditText
                 android:id="@+id/ETX_FRGAddProduct_ProductName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16sp"
+                android:layout_marginBottom="16dp"
                 android:hint="@string/FRGAddProduct_ETXProductName"
                 android:inputType="text"
-                android:textSize="@dimen/frg_edittext_textsize"
-                />
+                android:textSize="@dimen/frg_edittext_textsize" />
+
             <TextView
                 android:id="@+id/TXV_FRGAddProduct_ProductPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/FRGAddProduct_TXVProductPrice"
                 android:textSize="@dimen/frg_label_textsize"
-                android:textStyle="bold"
-                />
+                android:layout_marginBottom="4dp"
+                android:textStyle="bold" />
+
             <EditText
                 android:id="@+id/ETX_FRGAddProduct_ProductPrice"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16sp"
+                android:layout_marginBottom="16dp"
                 android:hint="@string/FRGAddProduct_ETXProductPrice"
                 android:inputType="numberDecimal"
-                android:textSize="@dimen/frg_edittext_textsize"
-                />
+                android:textSize="@dimen/frg_edittext_textsize" />
+
             <TextView
                 android:id="@+id/TXV_FRGAddProduct_ProductStock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/FRGAddProduct_TXVProductStock"
                 android:textSize="@dimen/frg_label_textsize"
-                android:textStyle="bold"
-                />
+                android:layout_marginBottom="4dp"
+                android:textStyle="bold" />
+
             <EditText
                 android:id="@+id/ETX_FRGAddProduct_ProductStock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16sp"
+                android:layout_marginBottom="16dp"
                 android:hint="@string/FRGAddProduct_ETXProductStock"
                 android:inputType="number"
-                android:textSize="@dimen/frg_edittext_textsize"
-                />
+                android:textSize="@dimen/frg_edittext_textsize" />
+
             <TextView
                 android:id="@+id/TXV_FRGAddProduct_ProductDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/FRGAddProduct_TXVProductDescription"
                 android:textSize="@dimen/frg_label_textsize"
-                android:textStyle="bold"
-                />
+                android:layout_marginBottom="4dp"
+                android:textStyle="bold" />
+
             <EditText
                 android:id="@+id/ETX_FRGAddProduct_ProductDescription"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/textView_multiline_height"
-                android:inputType="text"
+                android:gravity="top|start"
+                android:hint="@string/FRGAddProduct_ETXProductDescription"
+                android:inputType="textMultiLine"
                 android:textSize="@dimen/frg_edittext_textsize"
-                android:layout_marginBottom="16sp"
-                android:scrollbars="vertical"
-                />
+                android:layout_marginBottom="16dp"
+                android:scrollbars="vertical" />
+
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/CHG_FRGAddProduct_Category"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                >
+                app:singleSelection="true">
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Men"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -128,8 +167,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_Men"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Women"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -137,8 +176,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_women"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Children"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -146,8 +185,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_Children"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Baby"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -155,8 +194,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_Baby"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Shoes"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -164,8 +203,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_Shoes"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Accessories"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -173,24 +212,25 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_Accessories"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Other"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/category_Other"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
             </com.google.android.material.chip.ChipGroup>
+
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/CHG_FRGAddProduct_Availability"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                >
+                android:layout_marginTop="8dp"
+                app:singleSelection="true">
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_Available"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -198,8 +238,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/availability_available"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
+
                 <com.google.android.material.chip.Chip
                     android:id="@+id/CHP_FRGAddProduct_NotAvailable"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -207,10 +247,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/chip_margin_end"
                     android:text="@string/availability_notavailable"
-                    android:textSize="@dimen/frg_edittext_textsize"
-                    />
+                    android:textSize="@dimen/frg_edittext_textsize" />
 
             </com.google.android.material.chip.ChipGroup>
+
             <Button
                 android:id="@+id/BTN_FRGAddProduct_AddProduct"
                 android:layout_width="match_parent"
@@ -218,13 +258,9 @@
                 android:text="@string/FRGAddProductsList_BTNAddProduct"
                 android:textSize="@dimen/frgbutton_textsize"
                 android:textStyle="bold"
-                android:layout_marginBottom="@dimen/FRGMargintop"
-                android:layout_marginTop="@dimen/item_marginStart"
-                />
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/FRGMargintop"
-                />
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="32dp" />
+
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

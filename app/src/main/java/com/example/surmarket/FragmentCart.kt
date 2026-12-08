@@ -5,9 +5,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 
 class FragmentCart : Fragment() {
 
@@ -25,6 +27,12 @@ class FragmentCart : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // BOTON REGRESAR (FLECHA)
+        val btnBack = view.findViewById<ImageView>(R.id.IMV_FRGProductsBack)
+        btnBack?.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
         // CONTENEDOR DE LOS PRODUCTOS
         val productsView = view.findViewById<View>(

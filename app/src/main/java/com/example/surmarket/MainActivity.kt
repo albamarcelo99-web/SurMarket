@@ -24,7 +24,6 @@ class MainActivity : AppCompatActivity(){
             when (destination.id){
                 R.id.LoginFragment ->{
                     bottomNavigation.visibility = View.INVISIBLE
-
                 }
                 R.id.addProductFragment ->{
                     bottomNavigation.visibility = View.INVISIBLE
@@ -34,5 +33,11 @@ class MainActivity : AppCompatActivity(){
                 }
             }
         }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val navController = navHostFragment.navController
+        return navController.navigateUp() || super.onSupportNavigateUp()
     }
 }
